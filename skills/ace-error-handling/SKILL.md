@@ -7,7 +7,8 @@ description: Use when the user wants to add, fix or review error handling in IBM
 
 ## Purpose
 - Use this skill when the user asks to add, fix or review error handling, exception handling, retries, backout, poison message handling or error logging in ACE artifacts.
-- Also apply it when a new flow receives messages from MQ or HTTP, calls a database or calls a backend. In that case apply only the minimum strategy: one catch handler for each input node, plus MQ backout settings or an HTTP error reply. Do not add Try Catch nodes, Throw nodes or extra `failure` wiring unless the user asks for them.
+- Also use it when the user asks for production-ready flows. For a new flow, start with the minimum strategy: one catch handler for each input node, plus MQ backout settings or an HTTP error reply. Do not add Try Catch nodes, Throw nodes or extra `failure` wiring unless the user asks for them.
+- Without such a request, do not use this skill. The guardrails in [`skills/shared/message-flow-rules.md`](../shared/message-flow-rules.md) still apply.
 
 ## When not to use this skill
 - If the request is only about message transformation and the user explicitly asks for no error handling, use [`skills/ace-esql/SKILL.md`](../ace-esql/SKILL.md) or [`skills/ace-message-flow/SKILL.md`](../ace-message-flow/SKILL.md) alone.

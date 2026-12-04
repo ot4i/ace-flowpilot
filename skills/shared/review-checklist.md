@@ -47,9 +47,14 @@ encoding/<project>=UTF-8
 - There is no such built-in ESQL function named `RANDOM` although there is a built-in function named `RAND`
 
 ### Error handling
-- Every input node has a deliberate error strategy: its `catch` terminal is wired to an error handler, or the response states why the node default is acceptable.
-- Every catch flow either handles the error (log, deliver, commit) or rethrows it (log, throw, roll back). No catch flow ends silently.
+Always:
 - No empty ESQL handler (`DECLARE ... HANDLER ... BEGIN END;`) and no Java `catch` block that swallows an exception.
+- No `catch` or `failure` path that ends silently. A path that was added logs the error and then rethrows or delivers it.
+- Transaction and error-related node properties keep their defaults unless the user asked to change them.
+
+Only when the user asked for error handling:
+- Every input node has a deliberate error strategy: its `catch` terminal is wired to an error handler, or the response states why the node default is acceptable.
+- Every catch flow either handles the error (log, deliver, commit) or rethrows it (log, throw, roll back).
 - `THROW USER EXCEPTION` uses `SEVERITY 3` and a message number in the user range 2951 to 2999 unless the user provided a custom catalog. A Throw node uses a message number in the range 3001 to 3049.
 - MQ input flows state the `BOTHRESH` and `BOQNAME` assumptions, or wire the MQ Input `failure` terminal, so a poison message cannot block the queue.
 - MQ input flows that must not lose messages use `Transaction mode` `Yes`, not `Automatic` or `No`.

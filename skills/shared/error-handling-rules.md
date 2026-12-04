@@ -4,7 +4,7 @@
 This document defines how to design and review error handling in IBM App Connect Enterprise (ACE) message flows, ESQL and JavaCompute code.
 
 ## When to use
-Use this document whenever a request creates or reviews a message flow, subflow, Compute node or JavaCompute node that receives messages from MQ or HTTP, calls a database or backend, or explicitly asks for error handling, retries, logging or poison message handling.
+Use this document when the user asks for error handling, exception handling, retries, backout, poison message handling, error logging or production-ready flows, or asks to review error handling, in a message flow, subflow, Compute node or JavaCompute node. ESQL or Java code that already throws or handles errors also uses it, as `ace-esql` and `ace-java-compute` describe.
 
 ## How errors move through a flow
 Apply these runtime facts when designing or reviewing a flow. Do not contradict them.

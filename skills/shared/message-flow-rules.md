@@ -50,14 +50,13 @@ For example:
 - HTTP Input nodes require a URLSpecifier whose value starts with a leading `/` character
 If the flow includes a Compute node that reads from a specific input domain (XMLNSC, JSON, etc.), the upstream Input node's `messageDomainProperty` must be set to that domain.
 
-## Error handling for input nodes
-These rules apply to every flow with an MQ or HTTP input node, even when the user does not mention errors. Before generating the flow, you MUST read [`skills/ace-error-handling/SKILL.md`](../ace-error-handling/SKILL.md) and [`skills/shared/error-handling-rules.md`](error-handling-rules.md).
-- Wire the input node `catch` terminal to an error handler, or state in the response why the node default is acceptable.
-- Every catch flow must either handle the error (log, deliver, commit) or rethrow it (log, throw, roll back). Say which one.
-- MQ Input: keep `Transaction mode` `Yes` (the default). Ask for the `BOTHRESH` and `BOQNAME` values of the input queue, or state them as an assumption.
-- HTTP Input: every catch path ends in an HTTP Reply node with an explicit status code and a short JSON error body.
-- Do not add Try Catch nodes, Throw nodes or extra `failure` wiring unless the user asks for them.
-- End the response with an error strategy summary: where errors are caught, the transaction outcome, where failed messages go, and what is logged.
+## Error handling
+Error handling is opt-in. These guardrails apply to every flow, for any input node type, and add no nodes:
+- Do not weaken a node's built-in error behaviour. Keep transaction and error-related properties at their defaults unless the user asks to change them.
+- Do not add a handler or a `catch`/`failure` path that swallows an error. A path you add must log the error and then either rethrow it or deliver it somewhere; otherwise leave the terminal unwired.
+- When the user did not ask for error handling, add at most one sentence to the response saying that errors use the ACE default behaviour and that error handling can be added on request.
+
+When the user asks for error handling, exception handling, retries, backout, poison message handling, an error queue or production-ready flows, or asks to review error handling, also use [`skills/ace-error-handling/SKILL.md`](../ace-error-handling/SKILL.md).
 
 ## Message Flow naming conventions
 - Message Flow names must be unique within an integration server.
@@ -75,7 +74,7 @@ Before returning generated `.msgflow` content:
 - confirm the node types are valid
 - you MUST read the example message flow in an application project [`./ExampleApplication/Example.msgflow`]
 - confirm connector-specific rules were applied where relevant
-- confirm the error handling for input nodes rules were applied, and the response includes the error strategy summary
+- confirm the error handling guardrails were applied
 - confirm any required supporting artifacts were also created or identified
 - apply the common checks in [`skills/shared/review-checklist.md`](review-checklist.md)
 
