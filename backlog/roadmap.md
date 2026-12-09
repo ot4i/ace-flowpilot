@@ -27,6 +27,8 @@
  * Embed an example .msgflow to avoid recurrent behaviour of seeking ping_mq.msgflow: [https://github.com/ot4i/ace-bob/pull/9]
  * Add direct guidance about nodeLayoutStyle of RECTANGLE:  [https://github.com/ot4i/ace-bob/pull/20]
  * Add direct guidance about unknown message flow node properties:  [https://github.com/ot4i/ace-bob/pull/24]
+ * Add validation of AI generated .msgflow files: [https://github.com/ot4i/ace-flowpilot/pull/21]
+ * Add guidance for meaningful .msgflow comparisons (which attributes to highlight and which to ignore): [https://github.com/ot4i/ace-flowpilot/pull/32]
  * Add direct guidance for REST node families
  * Add direct guidance for SOAP node families
  * Add direct guidance for TCPIP node families
@@ -48,6 +50,13 @@
  * Provide guidance on standard practice for using Environment.Variables: [https://github.com/ot4i/ace-flowpilot/pull/24]
  * Provide guidance for message flow naming conventions: [https://github.com/ot4i/ace-flowpilot/pull/27]
  * Provide guidance to avoid unconnected nodes (incorporating allowance for Input nodes and Label nodes): [https://github.com/ot4i/ace-flowpilot/pull/21]
+ * Add validation of AI generated ESQL code into the Flow Pilot skill: [https://github.com/ot4i/ace-flowpilot/pull/28]
 
 *Add improvements for Map handling*
  * Add dedicated shared guidance for Maps and `.map` file generation.
+
+*Add improvements for Unit Testing*
+ * Add capability to create Test Projects (compliant for use with the ACE Unit Testing framework): [https://github.com/ot4i/ace-flowpilot/pull/11]
+ * Add capability to create ACE Unit Tests inside Test Projects: [https://github.com/ot4i/ace-flowpilot/pull/12]
+ * Add capability to provide deeper examples for XML, JSON and BLOB payloads and the Properties Folder structure: [https://github.com/ot4i/ace-flowpilot/pull/34]
+ * Add capability to execute Test Projects: [https://github.com/ot4i/ace-flowpilot/pull/34]
