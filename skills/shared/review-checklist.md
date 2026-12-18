@@ -46,6 +46,14 @@ encoding/<project>=UTF-8
 - `CREATE OUTPUTROOT DOMAIN(...)` does not appear anywhere — it is not valid ACE ESQL syntax.
 - There is no such built-in ESQL function named `RANDOM` although there is a built-in function named `RAND`
 
+### Error handling
+Always:
+- No empty ESQL handler (`DECLARE ... HANDLER ... BEGIN END;`) and no Java `catch` block that swallows an exception.
+- No `catch` or `failure` path that ends silently. A path that was added logs the error and then rethrows or delivers it.
+- Transaction and error-related node properties keep their defaults unless the user asked to change them.
+
+When the user asked for error handling, also apply the review checklist at the end of [`skills/shared/error-handling-rules.md`](error-handling-rules.md) and of the file for every transport the flow reads from or writes to.
+
 ### Simplicity
 - The flow topology is the minimum required to satisfy the request. Do not add Compute nodes, ESQL files, or transformation logic unless the user explicitly asked for transformation. A direct wire from Input to Reply is correct for a pass-through or echo pattern.
 
@@ -58,3 +66,4 @@ encoding/<project>=UTF-8
 - [`skills/shared/ace-projects.md`](ace-projects.md)
 - [`skills/shared/policy-projects.md`](policy-projects.md)
 - [`skills/shared/message-flow-rules.md`](message-flow-rules.md)
+- [`skills/shared/error-handling-rules.md`](error-handling-rules.md)
